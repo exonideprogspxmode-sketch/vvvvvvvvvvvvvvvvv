@@ -9,6 +9,8 @@ import android.graphics.PixelFormat
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.text.LineBreaker
+import android.os.Build
 import android.text.Layout
 import android.text.TextUtils
 import android.util.TypedValue
@@ -888,7 +890,9 @@ class PayloadWindowController(
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f)
             setTextColor(SyntaxHighlighter.COLOR_TEXT)
             setLineSpacing(dp(context, 2).toFloat(), 1f)
-            breakStrategy = Layout.BREAK_STRATEGY_SIMPLE
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                breakStrategy = LineBreaker.BREAK_STRATEGY_SIMPLE
+            }
             hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
             setPadding(dp(context, 10), dp(context, 6), dp(context, 10), dp(context, 8))
             visibility = if (hexExpanded) View.VISIBLE else View.GONE
