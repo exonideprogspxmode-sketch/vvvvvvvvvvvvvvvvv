@@ -1,0 +1,6 @@
+{
+  "name": "Targs Code",
+  "description": "Advanced system telemetry, socket & packet diagnostics, customizable mux decoders, floating HUD overlay, and encrypted export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
