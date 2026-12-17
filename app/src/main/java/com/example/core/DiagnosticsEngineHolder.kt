@@ -186,12 +186,8 @@ class DiagnosticsEngineHolder private constructor(private val appContext: Contex
     }
 
     fun refreshBatteryOptimizationStatus() {
-        val ignored = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val pm = appContext.getSystemService(Context.POWER_SERVICE) as? PowerManager
-            pm?.isIgnoringBatteryOptimizations(appContext.packageName) ?: true
-        } else {
-            true
-        }
+        val pm = appContext.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        val ignored = pm?.isIgnoringBatteryOptimizations(appContext.packageName) ?: true
         _state.update { it.copy(isBatteryOptimizationIgnored = ignored) }
     }
 
