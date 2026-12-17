@@ -1,0 +1,1148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hudRootContainer"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- MODE A: Sleek Minimized Glowing Pill Bubble (168dp..240dp) -->
+    <FrameLayout
+        android:id="@+id/bubbleContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="168dp"
+        android:minHeight="48dp"
+        android:background="@drawable/bg_hud_pill_live"
+        android:clickable="true"
+        android:contentDescription="Tap to expand control window, drag to move"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/bubbleContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:minWidth="168dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="13dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="6dp">
+
+            <View
+                android:id="@+id/bubbleLiveDot"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_marginEnd="7dp" />
+
+            <TextView
+                android:id="@+id/bubbleStatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:fontFamily="@font/jetbrains_mono"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="READY"
+                android:textColor="@color/targs_cyan"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/bubblePacketCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:fontFamily="@font/jetbrains_mono"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="0p"
+                android:textColor="@color/targs_text_primary"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/bubbleTargetLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:maxWidth="84dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/space_grotesk"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="Target"
+                android:textColor="@color/targs_text_secondary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/bubbleCueLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hud_btn_cyan"
+                android:fontFamily="@font/jetbrains_mono"
+                android:maxLines="1"
+                android:paddingStart="7dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="3dp"
+                android:singleLine="true"
+                android:text="HUD"
+                android:textColor="@color/targs_cyan"
+                android:textSize="8.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.example.overlay.FlowGlowBorderView
+            android:id="@+id/bubbleGlowBorder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- MODE B: Expanded Main Control Floating Window -->
+    <FrameLayout
+        android:id="@+id/expandedContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hud_window"
+        android:clickable="true"
+        android:focusable="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="6dp">
+
+            <!-- Header Drag Bar -->
+            <LinearLayout
+                android:id="@+id/headerDragBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingEnd="2dp">
+
+                <ImageView
+                    android:id="@+id/ivTargetIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="Target app icon"
+                    android:scaleType="centerCrop" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/ivHeaderStatusDot"
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
+                            android:layout_marginEnd="5dp" />
+
+                        <TextView
+                            android:id="@+id/tvHeaderTitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/space_grotesk"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="TARGS CODE"
+                            android:textColor="@color/targs_text_primary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvRootBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:background="@drawable/bg_hud_btn_gold"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:maxLines="1"
+                            android:paddingStart="5dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="2dp"
+                            android:singleLine="true"
+                            android:text="ROOT"
+                            android:textColor="@color/targs_gold"
+                            android:textSize="8sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvHeaderSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="READY • 0 pkts"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnMinimize"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="Minimize control window"
+                    android:focusable="false">
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="—"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnClose"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="Close floating HUD"
+                    android:focusable="false">
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_hud_btn_red"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="X"
+                        android:textColor="@color/targs_red_stop"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/targs_obsidian_outline" />
+
+            <!-- Scrollable Controls Body -->
+            <ScrollView
+                android:id="@+id/controlScrollView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="false"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingEnd="2dp">
+
+                    <!-- Persistent Root / Capture Error Banner -->
+                    <LinearLayout
+                        android:id="@+id/persistentAlertBanner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:background="@drawable/bg_hud_banner_error"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvPersistentAlertTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/space_grotesk"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="ROOT REQUIRED"
+                            android:textColor="@color/targs_red_stop"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvPersistentAlertDetail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:maxLines="3"
+                            android:textColor="@color/targs_text_primary"
+                            android:textSize="9sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/btnPersistentAlertAction"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_hud_btn_cyan"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="false"
+                                android:fontFamily="@font/jetbrains_mono"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="6dp"
+                                android:paddingEnd="6dp"
+                                android:singleLine="true"
+                                android:text="FIX"
+                                android:textColor="@color/targs_cyan"
+                                android:textSize="9.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnPersistentRetry"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_hud_btn_dark"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="false"
+                                android:fontFamily="@font/jetbrains_mono"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="6dp"
+                                android:paddingEnd="6dp"
+                                android:singleLine="true"
+                                android:text="RETRY"
+                                android:textColor="@color/targs_text_primary"
+                                android:textSize="9.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Inline Transient Notice -->
+                    <TextView
+                        android:id="@+id/tvInlineNotice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:background="@drawable/bg_hud_card"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:maxLines="2"
+                        android:paddingStart="8dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="6dp"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="9.5sp"
+                        android:visibility="gone" />
+
+                    <!-- Live Telemetry + Sync Status Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:background="@drawable/bg_hud_card"
+                        android:orientation="vertical"
+                        android:paddingStart="8dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="6dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/jetbrains_mono"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="PACKETS"
+                                    android:textColor="@color/targs_text_muted"
+                                    android:textSize="8sp" />
+
+                                <TextView
+                                    android:id="@+id/tvStatPackets"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/jetbrains_mono"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="0"
+                                    android:textColor="@color/targs_text_primary"
+                                    android:textSize="11.5sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center_vertical"
+                                android:background="@color/targs_obsidian_outline" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/jetbrains_mono"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="RX / TX"
+                                    android:textColor="@color/targs_text_muted"
+                                    android:textSize="8sp" />
+
+                                <TextView
+                                    android:id="@+id/tvStatRate"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/jetbrains_mono"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="0B/s"
+                                    android:textColor="@color/targs_green_live"
+                                    android:textSize="10.5sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center_vertical"
+                                android:background="@color/targs_obsidian_outline" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/jetbrains_mono"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="SOCKETS"
+                                    android:textColor="@color/targs_text_muted"
+                                    android:textSize="8sp" />
+
+                                <TextView
+                                    android:id="@+id/tvStatSockets"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/jetbrains_mono"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="0"
+                                    android:textColor="@color/targs_cyan"
+                                    android:textSize="11.5sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="6dp"
+                            android:layout_marginBottom="5dp"
+                            android:background="@color/targs_obsidian_outline" />
+
+                        <!-- Live Sync Strip -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:id="@+id/hudSyncDot"
+                                android:layout_width="7dp"
+                                android:layout_height="7dp"
+                                android:layout_marginEnd="6dp" />
+
+                            <TextView
+                                android:id="@+id/tvSyncStatusLine"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jetbrains_mono"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:text="SYNC READY • M:0 • 0/3 WIN"
+                                android:textColor="@color/targs_text_secondary"
+                                android:textSize="8.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvSyncBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:fontFamily="@font/jetbrains_mono"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:text="FREE"
+                                android:textColor="@color/targs_cyan"
+                                android:textSize="8sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Display / Opacity Control (Positioned Above Action Buttons) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:minHeight="48dp"
+                        android:background="@drawable/bg_hud_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:letterSpacing="0.04"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="ALPHA"
+                            android:textColor="@color/targs_cyan"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <SeekBar
+                            android:id="@+id/alphaSeekBar"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:layout_marginEnd="6dp"
+                            android:contentDescription="Adjust floating window opacity"
+                            android:max="45"
+                            android:progress="37"
+                            android:progressBackgroundTint="@color/targs_obsidian_outline"
+                            android:progressTint="@color/targs_gold"
+                            android:thumbTint="@color/targs_cyan" />
+
+                        <TextView
+                            android:id="@+id/alphaPercentText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="34dp"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="92%"
+                            android:textColor="@color/targs_text_primary"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Primary Row: PLAY/STOP + TARGET APP -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnPlayStop"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1.2"
+                            android:background="@drawable/bg_hud_btn_green"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/space_grotesk"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:singleLine="true"
+                            android:text="PLAY"
+                            android:textColor="@color/targs_green_live"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnTargetDrawer"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/space_grotesk"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:singleLine="true"
+                            android:text="TARGET"
+                            android:textColor="@color/targs_text_primary"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Collapsible Target App Selector Drawer (Bounded Height) -->
+                    <LinearLayout
+                        android:id="@+id/targetDrawerCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_hud_card"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingBottom="4dp">
+
+                            <TextView
+                                android:id="@+id/tvTargetDrawerTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/space_grotesk"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:text="TARGET APPS"
+                                android:textColor="@color/targs_cyan"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnRefreshApps"
+                                android:layout_width="wrap_content"
+                                android:layout_height="48dp"
+                                android:minWidth="48dp"
+                                android:background="@drawable/bg_hud_btn_dark"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:fontFamily="@font/jetbrains_mono"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:text="SYNC"
+                                android:textColor="@color/targs_text_secondary"
+                                android:textSize="9sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnHideTargetDrawer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="48dp"
+                                android:minWidth="48dp"
+                                android:layout_marginStart="4dp"
+                                android:background="@drawable/bg_hud_btn_dark"
+                                android:clickable="true"
+                                android:focusable="false"
+                                android:fontFamily="@font/jetbrains_mono"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:text="HIDE"
+                                android:textColor="@color/targs_text_secondary"
+                                android:textSize="9sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <ScrollView
+                            android:id="@+id/targetDrawerScroll"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:fadeScrollbars="false"
+                            android:overScrollMode="never">
+
+                            <LinearLayout
+                                android:id="@+id/targetDrawerList"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical" />
+                        </ScrollView>
+
+                        <TextView
+                            android:id="@+id/btnPlaySelectedApps"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/bg_hud_btn_green"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/space_grotesk"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="APPLY &amp; PLAY"
+                            android:textColor="@color/targs_green_live"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- WINDOWS Section: Control all sub-windows ON/OFF -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk"
+                            android:letterSpacing="0.06"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="WINDOWS"
+                            android:textColor="@color/targs_cyan"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOpenWindowsCount"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="0/3 ON"
+                            android:textColor="@color/targs_text_muted"
+                            android:textSize="8.5sp" />
+
+                        <FrameLayout
+                            android:id="@+id/btnToggleAllWindows"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minWidth="48dp"
+                            android:clickable="true"
+                            android:contentDescription="Show or hide floating sub-windows"
+                            android:focusable="false">
+
+                            <TextView
+                                android:id="@+id/tvToggleAllWindowsLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_hud_btn_dark"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jetbrains_mono"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="9dp"
+                                android:paddingEnd="9dp"
+                                android:singleLine="true"
+                                android:text="SHOW VIEW"
+                                android:textColor="@color/targs_text_secondary"
+                                android:textSize="8sp"
+                                android:textStyle="bold" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnTogglePacketViewer"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="PKTS: OFF"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnDualPayload"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="PAYLD: OFF"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnVoiceAi"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="VOICE: OFF"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- CONTROLS Section -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:fontFamily="@font/space_grotesk"
+                        android:letterSpacing="0.06"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="CONTROLS"
+                        android:textColor="@color/targs_text_muted"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+
+                    <!-- Controls Row 1: Pause In / Pause Out / TTS -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnPauseIn"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="IN: ON"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnPauseOut"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="OUT: ON"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnVoiceToggle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="TTS: OFF"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Controls Row 2: Lock / Snap / Center -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnLock"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="LOCK"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnFreeFloat"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="FREE"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnCenterHud"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:singleLine="true"
+                            android:text="CENTER"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Controls Row 3: Config / Open App -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnSettings"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="6dp"
+                            android:singleLine="true"
+                            android:text="CONFIG"
+                            android:textColor="@color/targs_text_secondary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnOpenApp"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_hud_btn_dark"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="false"
+                            android:fontFamily="@font/jetbrains_mono"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="6dp"
+                            android:singleLine="true"
+                            android:text="OPEN APP"
+                            android:textColor="@color/targs_text_primary"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Bottom Resize Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp">
+
+                <TextView
+                    android:id="@+id/tvBottomHint"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:maxLines="1"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:text="DRAG TOP TO MOVE"
+                    android:textColor="@color/targs_text_muted"
+                    android:textSize="8.5sp" />
+
+                <TextView
+                    android:id="@+id/resizeCornerHandle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="56dp"
+                    android:background="@drawable/bg_hud_resize_grip"
+                    android:clickable="true"
+                    android:contentDescription="Drag to resize control window"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:text="SIZE"
+                    android:textColor="@color/targs_cyan"
+                    android:textSize="8.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.example.overlay.FlowGlowBorderView
+            android:id="@+id/windowGlowBorder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+</FrameLayout>
