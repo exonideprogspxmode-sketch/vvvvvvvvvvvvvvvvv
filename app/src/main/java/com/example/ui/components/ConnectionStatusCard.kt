@@ -171,6 +171,31 @@ fun ConnectionStatusCard(
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        // Quick Connect / Start Telemetry Button
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val isLive = isCapturing
+            TacticalActionButton(
+                text = if (isLive) "STOP CAPTURE & DISCONNECT" else "QUICK CONNECT & START",
+                icon = if (isLive) Icons.Default.Refresh else Icons.Default.CheckCircle,
+                accent = if (isLive) RedStop else GreenLive,
+                filled = true,
+                isLoading = captureModeLabel.equals("RECOVERING", ignoreCase = true),
+                onClick = {
+                    onCheckEndpointNow()
+                    onToggleHudOrPermission()
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("quick_connect_toggle_button")
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         // 2x2 at-a-glance status tiles
         val (capValue, capSub, capAccent) = when {
             captureModeLabel.equals("RECOVERING", ignoreCase = true) -> Triple(
