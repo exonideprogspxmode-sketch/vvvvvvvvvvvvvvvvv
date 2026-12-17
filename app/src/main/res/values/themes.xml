@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/targs_obsidian_bg</item>
+        <item name="android:colorBackground">@color/targs_obsidian_bg</item>
+        <item name="android:colorPrimary">@color/targs_gold</item>
+        <item name="android:colorAccent">@color/targs_gold</item>
+        <item name="android:colorControlActivated">@color/targs_gold</item>
+        <item name="android:colorControlHighlight">@color/targs_gold_soft</item>
+        <item name="android:textColorPrimary">@color/targs_text_primary</item>
+        <item name="android:textColorSecondary">@color/targs_text_secondary</item>
+        <item name="android:statusBarColor">@color/targs_obsidian_bg</item>
+        <item name="android:navigationBarColor">@color/targs_obsidian_bg</item>
+    </style>
+
+    <style name="Theme.TargsInputPrompt" parent="android:Theme.DeviceDefault.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorAccent">@color/targs_gold</item>
+        <item name="android:colorControlActivated">@color/targs_gold</item>
+        <item name="android:textColorPrimary">@color/targs_text_primary</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.48</item>
+        <item name="android:windowSoftInputMode">stateAlwaysVisible|adjustResize</item>
+    </style>
+</resources>
