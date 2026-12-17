@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/payloadRootContainer"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- COMPACT PAYLOAD PILL (MINIMIZED) -->
+    <FrameLayout
+        android:id="@+id/payloadBubbleContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:background="@drawable/bg_hud_pill_live"
+        android:clickable="true"
+        android:contentDescription="Tap to expand payload inspector, drag to move"
+        android:elevation="2dp"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/payloadBubbleContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="2dp">
+
+            <TextView
+                android:id="@+id/payloadBubbleTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxWidth="148dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/jetbrains_mono"
+                android:maxLines="1"
+                android:paddingEnd="4dp"
+                android:singleLine="true"
+                android:text="PAYLOAD"
+                android:textColor="@color/targs_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/payloadBubbleOpenBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minWidth="48dp"
+                android:clickable="true"
+                android:contentDescription="Open payload inspector"
+                android:focusable="false"
+                android:paddingStart="4dp"
+                android:paddingEnd="2dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_hud_btn_cyan"
+                    android:fontFamily="@font/space_grotesk"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="9dp"
+                    android:singleLine="true"
+                    android:text="OPEN"
+                    android:textColor="@color/targs_cyan"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/payloadBubbleCloseBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="Close payload inspector"
+                android:focusable="false">
+
+                <TextView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_hud_btn_red"
+                    android:fontFamily="@font/space_grotesk"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="X"
+                    android:textColor="@color/targs_red_stop"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <com.example.overlay.FlowGlowBorderView
+            android:id="@+id/payloadBubbleGlow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- EXPANDED INDEPENDENT PAYLOAD INSPECTOR WINDOW -->
+    <FrameLayout
+        android:id="@+id/payloadExpandedContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hud_window"
+        android:clickable="true"
+        android:elevation="2dp"
+        android:focusable="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="6dp">
+
+            <!-- Header Drag Bar -->
+            <LinearLayout
+                android:id="@+id/payloadHeaderBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="6dp">
+
+                    <TextView
+                        android:id="@+id/payloadTitleText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/space_grotesk"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="PAYLOAD INSPECTOR"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/payloadEndpointText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="Tap a packet row to inspect raw frames"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnPayloadMin"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="Minimize payload inspector"
+                    android:focusable="false">
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="—"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnPayloadClose"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="Close payload inspector"
+                    android:focusable="false">
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_hud_btn_red"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="X"
+                        android:textColor="@color/targs_red_stop"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/targs_obsidian_outline" />
+
+            <!-- Inspector Mode Tabs -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/payloadTabBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Scrollable Full Payload Viewer -->
+            <ScrollView
+                android:id="@+id/payloadBodyScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_hud_inspector_card"
+                android:fillViewport="true"
+                android:overScrollMode="never"
+                android:padding="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/payloadStructuredContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/payloadBodyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:breakStrategy="simple"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:hyphenationFrequency="none"
+                        android:lineSpacingExtra="2.5dp"
+                        android:padding="2dp"
+                        android:textColor="@color/targs_text_primary"
+                        android:textIsSelectable="false"
+                        android:textSize="10sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Quick Actions -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnPayloadCopyStructured"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hud_btn_cyan"
+                        android:clickable="true"
+                        android:contentDescription="Copy structured decode"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="COPY STRUCT"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnPayloadCopyHex"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:clickable="true"
+                        android:contentDescription="Copy raw hex"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="COPY HEX"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnPayloadCopyJson"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:clickable="true"
+                        android:contentDescription="Copy decoded JSON"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="COPY JSON"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnPayloadCopyExtra"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hud_btn_cyan"
+                        android:clickable="true"
+                        android:contentDescription="Copy decoded or stream payload"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="COPY DEC"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/btnPayloadFullHex"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hud_btn_amber"
+                        android:clickable="true"
+                        android:contentDescription="Toggle full hex dump"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="FULL HEX"
+                        android:textColor="@color/targs_amber_warning"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/btnPayloadCopyIp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="COPY IP"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnPayloadSaveVault"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="SAVE .TGCX"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnPayloadBlockIp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_hud_btn_red"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:singleLine="true"
+                        android:text="BLOCK IP"
+                        android:textColor="@color/targs_red_stop"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Bottom Stepper + Resize Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp">
+
+                <TextView
+                    android:id="@+id/btnPrevPacket"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_hud_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Newer packet"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="&lt;"
+                    android:textColor="@color/targs_text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnNextPacket"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_hud_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Older packet"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="&gt;"
+                    android:textColor="@color/targs_text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:maxLines="1"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:text="STEP / RESIZE"
+                    android:textColor="@color/targs_text_muted"
+                    android:textSize="8.5sp" />
+
+                <TextView
+                    android:id="@+id/payloadResizeHandle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="56dp"
+                    android:background="@drawable/bg_hud_resize_grip"
+                    android:clickable="true"
+                    android:contentDescription="Drag to resize payload inspector"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:text="SIZE"
+                    android:textColor="@color/targs_cyan"
+                    android:textSize="8.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.example.overlay.FlowGlowBorderView
+            android:id="@+id/payloadWindowGlow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+</FrameLayout>
