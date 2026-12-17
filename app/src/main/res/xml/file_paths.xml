@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="captures"
+        path="captures/" />
+    <files-path
+        name="exports"
+        path="exports/" />
+    <files-path
+        name="modules"
+        path="modules/" />
+    <cache-path
+        name="share"
+        path="share/" />
+</paths>
