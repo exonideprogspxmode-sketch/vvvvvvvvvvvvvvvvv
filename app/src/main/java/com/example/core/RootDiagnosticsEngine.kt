@@ -300,9 +300,15 @@ class RootDiagnosticsEngine {
     private fun runProcessWithTimeout(process: Process, timeoutMs: Long): ShellCommandResult {
         val (outThread, outBuf) = readStreamAsync(process.inputStream)
         val (errThread, errBuf) = readStreamAsync(process.errorStream)
-        val finished = process.waitFor(timeoutMs, TimeUnit.MILLISECONDS)
+        val finished = try {
+            waitForProcessCompat(process, timeoutMs)
+        } catch (e: InterruptedException) {
+            destroyProcessCompat(process)
+            Thread.currentThread().interrupt()
+            throw e
+        }
         if (!finished) {
-            runCatching { process.destroyForcibly() }
+            destroyProcessCompat(process)
             runCatching { outThread.join(150L) }
             runCatching { errThread.join(150L) }
             return ShellCommandResult(
