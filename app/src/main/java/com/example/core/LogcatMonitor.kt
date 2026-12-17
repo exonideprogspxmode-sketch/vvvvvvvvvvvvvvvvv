@@ -37,7 +37,7 @@ class LogcatMonitor(
         } ?: return@flow
 
         val previous = activeProcessRef.getAndSet(process)
-        runCatching { previous?.destroyForcibly() }
+        destroyProcessCompat(previous)
 
         try {
             process.inputStream.bufferedReader().use { reader ->
@@ -59,7 +59,7 @@ class LogcatMonitor(
         } catch (_: IOException) {
             // Expected when stream is interrupted by stop/close
         } finally {
-            runCatching { process.destroyForcibly() }
+            destroyProcessCompat(process)
             activeProcessRef.compareAndSet(process, null)
         }
     }.catch { e ->
@@ -68,7 +68,7 @@ class LogcatMonitor(
 
     fun stop() {
         val proc = activeProcessRef.getAndSet(null)
-        runCatching { proc?.destroyForcibly() }
+        destroyProcessCompat(proc)
     }
 
     private fun parseLogLine(
