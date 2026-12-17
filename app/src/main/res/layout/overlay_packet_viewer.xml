@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/viewerRootContainer"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Minimized Packet Viewer Pill -->
+    <FrameLayout
+        android:id="@+id/viewerBubbleContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="136dp"
+        android:minHeight="48dp"
+        android:background="@drawable/bg_hud_pill_live"
+        android:clickable="true"
+        android:contentDescription="Tap to expand packet viewer, drag to move"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/viewerBubbleContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:minWidth="136dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp">
+
+            <View
+                android:id="@+id/viewerBubbleDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp" />
+
+            <TextView
+                android:id="@+id/viewerBubbleTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="140dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/jetbrains_mono"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="PKTS • 0"
+                android:textColor="@color/targs_text_primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.example.overlay.FlowGlowBorderView
+            android:id="@+id/viewerBubbleGlow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- Expanded Independent Packet Viewer -->
+    <FrameLayout
+        android:id="@+id/viewerExpandedContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hud_window"
+        android:clickable="true"
+        android:focusable="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="6dp">
+
+            <!-- Header Drag Bar -->
+            <LinearLayout
+                android:id="@+id/viewerHeaderBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvViewerTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/space_grotesk"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="PACKET VIEWER"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvViewerCount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="0 shown / 0 total"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnViewerMin"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="Minimize packet viewer"
+                    android:focusable="false">
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="—"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnViewerClose"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="Close packet viewer"
+                    android:focusable="false">
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_hud_btn_red"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="X"
+                        android:textColor="@color/targs_red_stop"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/targs_obsidian_outline" />
+
+            <!-- Search Trigger Row (IME via HudTextPromptActivity scoped to viewer) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingEnd="2dp">
+
+                <TextView
+                    android:id="@+id/viewerSearchTrigger"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_hud_card"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:text="Search IP, host, cmd, hex..."
+                    android:textColor="@color/targs_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btnViewerClearSearch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="48dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_hud_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Clear search query"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:text="CLR"
+                    android:textColor="@color/targs_text_secondary"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Protocol Filter Strip -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/viewerProtoBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Magic Category Strip -->
+            <HorizontalScrollView
+                android:id="@+id/viewerMagicCatScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/viewerMagicCatBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Action Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:orientation="horizontal"
+                android:paddingEnd="2dp">
+
+                <TextView
+                    android:id="@+id/btnViewerMagic"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_hud_btn_dark"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:singleLine="true"
+                    android:text="MAGIC"
+                    android:textColor="@color/targs_text_secondary"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnViewerClearAll"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1.15"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_hud_btn_red"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:singleLine="true"
+                    android:text="CLEAR ALL"
+                    android:textColor="@color/targs_red_stop"
+                    android:textSize="8.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnViewerClearRestart"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_hud_btn_amber"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:singleLine="true"
+                    android:text="CLR+RST"
+                    android:textColor="@color/targs_amber_warning"
+                    android:textSize="8.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnViewerExport"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="0.95"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_hud_btn_cyan"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:singleLine="true"
+                    android:text="EXPORT"
+                    android:textColor="@color/targs_cyan"
+                    android:textSize="8.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Inline Safe Clear-All Confirmation Panel -->
+            <LinearLayout
+                android:id="@+id/viewerClearConfirmCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_hud_banner_error"
+                android:orientation="vertical"
+                android:padding="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvViewerClearPrompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/space_grotesk"
+                    android:maxLines="2"
+                    android:text="Clear captured packets?"
+                    android:textColor="@color/targs_text_primary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnConfirmClearLive"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_hud_btn_amber"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:singleLine="true"
+                        android:text="LIVE ONLY"
+                        android:textColor="@color/targs_amber_warning"
+                        android:textSize="8.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnConfirmClearAllSaved"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1.1"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_hud_btn_red"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:singleLine="true"
+                        android:text="LIVE+SAVED"
+                        android:textColor="@color/targs_red_stop"
+                        android:textSize="8.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnCancelClear"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="0.85"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_hud_btn_dark"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:singleLine="true"
+                        android:text="CANCEL"
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="8.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Live Packet List + Empty/Listening State -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingEnd="2dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/viewerRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    android:paddingBottom="4dp" />
+
+                <LinearLayout
+                    android:id="@+id/viewerEmptyState"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_hud_card"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/tvViewerEmptyTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/space_grotesk"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:text="NO PACKETS YET"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvViewerEmptyDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="4"
+                        android:text="Press PLAY in the Control window to inspect live traffic for the selected target app."
+                        android:textColor="@color/targs_text_secondary"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnViewerResetFilter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:minWidth="112dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_hud_btn_cyan"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:singleLine="true"
+                        android:text="RESET FILTER"
+                        android:textColor="@color/targs_cyan"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/btnViewerShowMore"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_hud_btn_cyan"
+                android:clickable="true"
+                android:contentDescription="Show more matching packets"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:fontFamily="@font/jetbrains_mono"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:text="SHOW MORE"
+                android:textColor="@color/targs_cyan"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Bottom Resize Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp">
+
+                <TextView
+                    android:id="@+id/tvViewerHint"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:maxLines="1"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:text="TAP PACKET TO INSPECT"
+                    android:textColor="@color/targs_text_muted"
+                    android:textSize="8.5sp" />
+
+                <TextView
+                    android:id="@+id/viewerResizeHandle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="56dp"
+                    android:background="@drawable/bg_hud_resize_grip"
+                    android:clickable="true"
+                    android:contentDescription="Drag to resize packet viewer"
+                    android:focusable="false"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:text="SIZE"
+                    android:textColor="@color/targs_cyan"
+                    android:textSize="8.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.example.overlay.FlowGlowBorderView
+            android:id="@+id/viewerWindowGlow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+</FrameLayout>
