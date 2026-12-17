@@ -27,7 +27,6 @@ import java.nio.ByteOrder
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
@@ -103,7 +102,7 @@ class PacketCaptureManager(
             val process = rootEngine.startRootProcess(attempt.cmd, mergeErrorStream = false)
                 ?: throw IOException("Failed to start root tcpdump process (su could not execute).")
             val prev = activeProcessRef.getAndSet(process)
-            runCatching { prev?.destroyForcibly() }
+            destroyProcessCompat(prev)
 
             val stderrBuf = StringBuilder()
             val errorLines = mutableListOf<String>()
@@ -273,7 +272,7 @@ class PacketCaptureManager(
                 val wasStopped = stoppingRef.get() || activeProcessRef.get() !== process || !currentCoroutineContext().isActive
                 if (wasStopped) return@flow
 
-                val exited = runCatching { process.waitFor(600L, TimeUnit.MILLISECONDS) }.getOrDefault(false)
+                val exited = runCatching { waitForProcessCompat(process, 600L) }.getOrDefault(false)
                 runCatching { stderrThread.join(400L) }
                 val exitCode = if (exited) runCatching { process.exitValue() }.getOrDefault(-1) else -1
                 val errSummary = synchronized(errLock) {
@@ -298,7 +297,7 @@ class PacketCaptureManager(
                 }
                 throw e
             } finally {
-                runCatching { process.destroyForcibly() }
+                destroyProcessCompat(process)
                 runCatching { stderrThread.join(150L) }
                 activeProcessRef.compareAndSet(process, null)
             }
@@ -334,7 +333,7 @@ class PacketCaptureManager(
     fun stopCapture(isRootActive: Boolean = false) {
         stoppingRef.set(true)
         val proc = activeProcessRef.getAndSet(null)
-        runCatching { proc?.destroyForcibly() }
+        destroyProcessCompat(proc)
         if (isRootActive) {
             rootEngine.killProcessesMatching("targs_tcpdump")
             rootEngine.killProcessesMatching("tcpdump -i any")
