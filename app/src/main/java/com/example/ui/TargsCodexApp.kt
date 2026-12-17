@@ -147,7 +147,9 @@ fun TargsCodexApp(viewModel: TargsViewModel) {
     LaunchedEffect(state.requestedTabRoute) {
         val targetRoute = state.requestedTabRoute
         if (!targetRoute.isNullOrBlank()) {
-            navigateToTab(targetRoute)
+            if (navItems.any { it.route == targetRoute }) {
+                navigateToTab(targetRoute)
+            }
             viewModel.requestRouteNavigation(null)
         }
     }
