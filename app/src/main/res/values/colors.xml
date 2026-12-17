@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Terminal Slate Surfaces -->
+    <color name="targs_obsidian_bg">#FF060A0E</color>
+    <color name="targs_obsidian_surface">#FF0B1218</color>
+    <color name="targs_obsidian_elevated">#FF14202B</color>
+    <color name="targs_obsidian_bright">#FF1B2B38</color>
+    <color name="targs_obsidian_outline">#FF233847</color>
+    <color name="targs_obsidian_card">#FF0F171F</color>
+
+    <!-- Primary Phosphor Emerald Accent (legacy token names preserved) -->
+    <color name="targs_gold">#FF00E676</color>
+    <color name="targs_gold_container">#FF062B19</color>
+    <color name="targs_gold_stroke">#9900E676</color>
+    <color name="targs_gold_muted">#6600E676</color>
+    <color name="targs_gold_soft">#2400E676</color>
+
+    <!-- Secondary Terminal Cyan Accent -->
+    <color name="targs_cyan">#FF22D3EE</color>
+    <color name="targs_cyan_bright">#FF67E8F9</color>
+    <color name="targs_cyan_container">#FF072B33</color>
+    <color name="targs_cyan_stroke">#9922D3EE</color>
+    <color name="targs_cyan_muted">#6622D3EE</color>
+    <color name="targs_cyan_soft">#2422D3EE</color>
+
+    <!-- Semantic Status -->
+    <color name="targs_green_live">#FF00E676</color>
+    <color name="targs_green_container">#FF062B19</color>
+    <color name="targs_red_stop">#FFFF4D6D</color>
+    <color name="targs_red_container">#FF380B14</color>
+    <color name="targs_amber_warning">#FFFFB020</color>
+    <color name="targs_amber_container">#FF332305</color>
+
+    <!-- Text -->
+    <color name="targs_text_primary">#FFE8F4F8</color>
+    <color name="targs_text_secondary">#FF91AAB8</color>
+    <color name="targs_text_muted">#FF5C7685</color>
+    <color name="targs_text_on_gold">#FF04120A</color>
+    <color name="targs_text_disabled">#FF415562</color>
+</resources>
